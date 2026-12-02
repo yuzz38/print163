@@ -1,5 +1,5 @@
 /* =========================================================
-   Fancy Look · PRINT163 — типография в Самаре
+   Центр полиграфии и дизайна · PRINT163 — типография в Самаре
    Калькуляторы, проверка макета, заявки, мессенджеры, цели Метрики
    © 2026 Полунин Лев. Все права защищены.
    ========================================================= */
@@ -159,10 +159,10 @@
       name: 'Футболка с печатью', ready: FAST, preview: 'tshirt', minQty: 1, unit: 'шт',
       groups: [
         { id: 'v', label: 'Вариант', opts: [
-          { v: 'a4-1', t: 'Наша футболка + печать A4', s: 'одна сторона', p: 1500, mm: A.A4 },
-          { v: 'a4-2', t: 'Наша футболка + печать A4', s: 'две стороны', p: 1940, mm: A.A4 },
-          { v: 'a3-1', t: 'Наша футболка + печать A3', s: 'одна сторона', p: 1740, mm: A.A3 },
-          { v: 'a3-2', t: 'Наша футболка + печать A3', s: 'две стороны', p: 2140, mm: A.A3 },
+          { v: 'a4-1', t: 'Наша футболка + печать A4', s: 'одна сторона', p: 1600, mm: A.A4 },
+          { v: 'a4-2', t: 'Наша футболка + печать A4', s: 'две стороны', p: 2040, mm: A.A4 },
+          { v: 'a3-1', t: 'Наша футболка + печать A3', s: 'одна сторона', p: 1840, mm: A.A3 },
+          { v: 'a3-2', t: 'Наша футболка + печать A3', s: 'две стороны', p: 2240, mm: A.A3 },
           { v: 'own-a4', t: 'На вашей одежде, A4', s: 'термотрансфер', p: 900, mm: A.A4 },
           { v: 'own-a3', t: 'На вашей одежде, A3', s: 'термотрансфер, от', p: 1200, mm: A.A3, from: true }
         ] },
@@ -179,15 +179,15 @@
       name: 'Кружка с фото', ready: FAST, preview: 'mug', minQty: 1, unit: 'шт',
       groups: [
         { id: 'v', label: 'Кружка', opts: [
-          { v: 'white', t: 'Белая', s: 'классика 330 мл', p: 600, mm: [200, 90] },
-          { v: 'color', t: 'Цветная', s: 'цветная ручка и внутри', p: 850, mm: [200, 90] }
+          { v: 'white', t: 'Белая', s: 'классика 330 мл', p: 700, mm: [200, 90] },
+          { v: 'color', t: 'Цветная', s: 'цветная ручка и внутри', p: 900, mm: [200, 90] }
         ] },
         { id: 'inner', label: 'Цвет внутри (для цветной)', type: 'color', opts: [
           { v: 'red', t: 'Красный', sw: '#e5484d' }, { v: 'blue', t: 'Синий', sw: '#2b6fd6' }, { v: 'black', t: 'Чёрный', sw: '#1d1f22' },
           { v: 'green', t: 'Зелёный', sw: '#19a463' }, { v: 'pink', t: 'Розовый', sw: '#f28ab2' }, { v: 'yellow', t: 'Жёлтый', sw: '#f2c94c' }
         ], showIf: function (s) { return s.v.v === 'color'; } }
       ],
-      qtyHint: 'Цена без разработки дизайна. Дизайн — от 300 ₽',
+      qtyHint: 'Цена без разработки дизайна. Дизайн — от 500 ₽',
       calc: function (s, q) { return s.v.p * q; }
     },
     canvas: {
@@ -201,27 +201,24 @@
           { v: 'std', t: 'Обычная', s: 'края изображения на торцах' }, { v: 'gal', t: 'Галерейная', s: 'изображение «заворачивается» на торцы' }
         ] }
       ],
-      extras: [{ id: 'baguette', t: 'Оформить в багет (от 500 ₽, 500+ образцов)', p: 500, from: true }],
-      table: { std: { A3: 2000, A2: 2800, A1: 3600, A0: 5300 }, gal: { A3: 2200, A2: 3400, A1: 4150, A0: 6100 } },
+      extras: [{ id: 'baguette', t: 'Оформить в багет (от 2 000 ₽, 500+ образцов)', p: 2000, from: true }],
+      table: { std: { A3: 2200, A2: 3100, A1: 4100, A0: 6100 }, gal: { A3: 2500, A2: 3800, A1: 4700, A0: 7400 } },
       dpi: [100, 70],
       qtyHint: 'Холст + подрамник + печать. Багет — дополнительно',
-      calc: function (s, q, x) { return (this.table[s.st.v][s.f.v] + (x.baguette ? 500 : 0)) * q; },
+      calc: function (s, q, x) { return (this.table[s.st.v][s.f.v] + (x.baguette ? 2000 : 0)) * q; },
       mm: function (s) { return s.f.mm; }
     },
     cards: {
       name: 'Визитки', ready: DAY12, minQty: 1, unit: 'шт', noQty: true,
       groups: [
         { id: 't', label: 'Печать', opts: [
-          { v: 'c1', t: 'Цветные', s: 'одна сторона' }, { v: 'c2', t: 'Цветные', s: 'две стороны' },
-          { v: 'b1', t: 'Ч/б', s: 'одна сторона' }, { v: 'b2', t: 'Ч/б', s: 'две стороны' }
+          { v: 'c1', t: 'Цветные', s: 'одна сторона' }, { v: 'c2', t: 'Цветные', s: 'две стороны' }
         ] },
-        { id: 'n', label: 'Тираж', opts: [50, 100, 200, 500, 1000].map(function (x) { return { v: x, t: x + ' шт' }; }), def: 100 }
+        { id: 'n', label: 'Тираж', opts: [100, 200, 500, 1000].map(function (x) { return { v: x, t: x + ' шт' }; }), def: 100 }
       ],
       table: {
-        b1: { 50: 4.7, 100: 4.2, 200: 3.7, 500: 3.5, 1000: 3.2 },
-        c1: { 50: 5.7, 100: 5.2, 200: 4.7, 500: 4.4, 1000: 3.9 },
-        b2: { 50: 6.2, 100: 5.7, 200: 5.2, 500: 4.7, 1000: 4.4 },
-        c2: { 50: 8.2, 100: 7.7, 200: 7.2, 500: 6.4, 1000: 5.9 }
+        c1: { 100: 6.4, 200: 5.9, 500: 5.6, 1000: 4.9 },
+        c2: { 100: 8.9, 200: 8.4, 500: 7.6, 1000: 6.9 }
       },
       qtyHint: 'Белая мелованная бумага 300 г/м² включена. Дизайнерский картон 70–350 г — по запросу',
       calc: function (s) { return this.table[s.t.v][s.n.v] * s.n.v; },
@@ -232,8 +229,8 @@
       name: 'Наклейки', ready: DAY12, minQty: 1, unit: 'лист',
       groups: [
         { id: 'm', label: 'Материал', opts: [
-          { v: 'pa4', t: 'Самоклеящаяся бумага A4', s: '60 ₽ / лист', p: 60, mm: A.A4 },
-          { v: 'pa3', t: 'Самоклеящаяся бумага A3', s: '120 ₽ / лист', p: 120, mm: A.A3 },
+          { v: 'pa4', t: 'Самоклеящаяся бумага A4', s: '80 ₽ / лист', p: 80, mm: A.A4 },
+          { v: 'pa3', t: 'Самоклеящаяся бумага A3', s: '140 ₽ / лист', p: 140, mm: A.A3 },
           { v: 'f1', t: 'Плёнка до A1', s: 'мат / глянец / прозрачная', p: 1000, mm: A.A1 },
           { v: 'f0', t: 'Плёнка A0', s: 'мат / глянец / прозрачная', p: 1400, mm: A.A0 }
         ] }
@@ -247,12 +244,12 @@
       name: 'Баннер', ready: DAY12, minQty: 1, unit: 'шт', dims: true,
       groups: [
         { id: 'm', label: 'Баннерная ткань', opts: [
-          { v: 'raw', t: 'Без обработки', s: '800 ₽ / м²', p: 800 },
-          { v: 'proc', t: 'С обработкой', s: 'проклейка, люверсы — 1 100 ₽ / м²', p: 1100 }
+          { v: 'raw', t: 'Без обработки', s: 'стоимость по формату', p: 0 },
+          { v: 'proc', t: 'С обработкой', s: 'стоимость после расчёта менеджером', p: 0 }
         ], def: 'proc' }
       ],
       qtyHint: 'Минимальный заказ — 1 000 ₽',
-      calc: function (s, q, x, d) { var area = Math.max(0.1, d.w * d.h); return Math.max(1000, area * s.m.p * q); },
+      calc: function (s, q, x, d) { return null; },
       mm: function (s, d) { return [d.w * 1000, d.h * 1000]; }, dpi: [72, 40]
     },
     poster: {
@@ -265,7 +262,7 @@
           { v: 'A3', t: 'A3', s: '3 шт. в комплекте', mm: A.A3 }, { v: 'A2', t: 'A2', mm: A.A2 }, { v: 'A1', t: 'A1', mm: A.A1 }, { v: 'A0', t: 'A0', mm: A.A0 }
         ], def: 'A1' }
       ],
-      table: { matte: { A3: 450, A2: 650, A1: 800, A0: 1200 }, gloss: { A3: 450, A2: 650, A1: 800, A0: 1200 }, plain: { A2: 350, A1: 400, A0: 600 } },
+      table: { matte: { A3: 500, A2: 700, A1: 850, A0: 1350 }, gloss: { A3: 500, A2: 700, A1: 850, A0: 1350 }, plain: { A2: 350, A1: 400, A0: 700 } },
       qtyHint: 'Плакаты, постеры, афиши, чертежи. A3 — комплект из 3 листов',
       calc: function (s, q) { var p = this.table[s.m.v][s.f.v]; if (!p) return null; return p * q; },
       mm: function (s) { return s.f.mm; }, dpi: [150, 90]
@@ -276,9 +273,9 @@
         { id: 'f', label: 'Размер', opts: [
           { v: '10x15', t: '10 × 15', mm: [102, 152] }, { v: '15x20', t: '15 × 20', mm: [152, 203] }, { v: '20x30', t: '20 × 30', mm: [203, 305] }
         ] },
-        { id: 'pp', label: 'Фотобумага', opts: [{ v: 'gl', t: 'Глянец' }, { v: 'sat', t: 'Сатин (мат.)' }, { v: 'sg', t: 'Полуглянец' }] }
+        { id: 'pp', label: 'Фотобумага', opts: [{ v: 'gl', t: 'Глянец' }, { v: 'sat', t: 'Сатин (мат.)' }, { v: 'sg', t: 'Суперглянец' }] }
       ],
-      table: { gl: { '10x15': 10, '15x20': 25, '20x30': 50 }, sat: { '10x15': 25, '15x20': 45, '20x30': 85 }, sg: { '10x15': 25, '15x20': 45, '20x30': 80 } },
+      table: { gl: { '10x15': 15, '15x20': 30, '20x30': 60 }, sat: { '10x15': 30, '15x20': 60, '20x30': 90 }, sg: { '10x15': 30, '15x20': 60, '20x30': 90 } },
       qtyHint: 'Минимальный чек печати — 50 ₽',
       calc: function (s, q) { return Math.max(50, this.table[s.pp.v][s.f.v] * q); },
       unitPrice: function (s) { return this.table[s.pp.v][s.f.v]; },
@@ -288,12 +285,12 @@
       name: 'Календари 2027', ready: DAY12, minQty: 1, unit: 'шт',
       groups: [
         { id: 'v', label: 'Вид календаря', opts: [
-          { v: 'wall4', t: 'Перекидной настенный A4', s: 'дизайн + изготовление', p: 1450, mm: A.A4 },
-          { v: 'wall3', t: 'Перекидной настенный A3', s: 'дизайн + изготовление', p: 1900, mm: A.A3 },
-          { v: 'one4', t: 'Одностраничный A4', s: 'от', p: 300, mm: A.A4, from: true },
-          { v: 'one3', t: 'Одностраничный A3', s: 'от', p: 500, mm: A.A3, from: true },
-          { v: 'house', t: 'Календарь-домик', s: 'настольный, от', p: 600, mm: [200, 100], from: true },
-          { v: 'pocket', t: 'Карманный', s: 'от 15 шт., от', p: 30, mm: [70, 100], from: true, min: 15 }
+          { v: 'wall4', t: 'Перекидной настенный A4', s: 'дизайн + изготовление', p: 1600, mm: A.A4 },
+          { v: 'wall3', t: 'Перекидной настенный A3', s: 'дизайн + изготовление', p: 2100, mm: A.A3 },
+          { v: 'one4', t: 'Одностраничный A4', s: 'от', p: 700, mm: A.A4, from: true },
+          { v: 'one3', t: 'Одностраничный A3', s: 'от', p: 800, mm: A.A3, from: true },
+          { v: 'house', t: 'Календарь-домик', s: 'настольный, от', p: 1000, mm: [200, 100], from: true },
+          { v: 'pocket', t: 'Карманный', s: 'от 50 шт., от', p: 50, mm: [70, 100], from: true, min: 50 }
         ] }
       ],
       qtyHint: 'Корпоративные календари с логотипом — скидка на тираж',
@@ -328,7 +325,7 @@
         var size = w + '×' + h + ' px';
         if (d >= good) res.push(['ok', 'Разрешение ' + size + ' (≈' + Math.round(d) + ' dpi) — отлично для выбранного формата']);
         else if (d >= okv) res.push(['warn', 'Разрешение ' + size + ' (≈' + Math.round(d) + ' dpi) — допустимо, но лучше файл покрупнее']);
-        else res.push(['bad', 'Разрешение ' + size + ' (≈' + Math.round(d) + ' dpi) — мало для этого формата. Возьмите оригинал или выберите формат меньше. Дизайнер может улучшить изображение — от 300 ₽']);
+        else res.push(['bad', 'Разрешение ' + size + ' (≈' + Math.round(d) + ' dpi) — мало для этого формата. Возьмите оригинал или выберите формат меньше. Дизайнер может улучшить изображение — от 500 ₽']);
         var r1 = longPx / shortPx, r2 = longMm / shortMm;
         if (Math.abs(r1 - r2) / r2 > 0.12) res.push(['info', 'Пропорции фото отличаются от формата — часть изображения уйдёт в обрез. Согласуем кадрирование с вами']);
         resolve({ list: res, url: url, w: w, h: h, dpi: d });
@@ -431,7 +428,7 @@
       h += '<div class="calc__step"><div class="calc__label">' + (n++) + '. Дополнительно</div><div class="calc__extra">' + p.extras.map(function (x) { return '<label class="check"><input type="checkbox" name="x_' + x.id + '">' + x.t + '</label>'; }).join('') + '</div></div>';
     }
     h += '<div class="calc__step"><div class="calc__label">' + (n++) + '. Срок</div><div class="opts"><label class="opt"><input type="radio" name="' + k + '_urg" value="0" checked><span>Стандартный<small>' + p.ready.replace('*', '') + '</small></span></label><label class="opt"><input type="radio" name="' + k + '_urg" value="1"><span>Срочно<small>сегодня, если позволяет загрузка</small></span></label></div></div>';
-    h += '<div class="calc__step"><div class="calc__label">' + (n++) + '. Макет или фото <em>необязательно</em></div><label class="drop"><input type="file" accept=".jpg,.jpeg,.png,.pdf,.psd,.cdr,.tif,.tiff,.ai,.eps,.svg,.heic,.webp"><b>Загрузите файл или перетащите сюда</b><small>JPG, PNG, PDF, PSD, CDR · до ' + CONFIG.maxFileMb + ' МБ · проверим разрешение сразу</small></label><div class="fcheck" aria-live="polite"></div><div class="calc__help">Нет макета? <button type="button" data-design>Поможем с дизайном — от 300 ₽</button></div></div>';
+    h += '<div class="calc__step"><div class="calc__label">' + (n++) + '. Макет или фото <em>необязательно</em></div><label class="drop"><input type="file" accept=".jpg,.jpeg,.png,.pdf,.psd,.cdr,.tif,.tiff,.ai,.eps,.svg,.heic,.webp"><b>Загрузите файл или перетащите сюда</b><small>JPG, PNG, PDF, PSD, CDR · до ' + CONFIG.maxFileMb + ' МБ · проверим разрешение сразу</small></label><div class="fcheck" aria-live="polite"></div><div class="calc__help">Нет макета? <button type="button" data-design>Поможем с дизайном — от 500 ₽</button></div></div>';
     this.body.innerHTML = h;
     var drop = $('.drop', this.body), input = $('input[type=file]', drop);
     input.addEventListener('change', function () { if (input.files[0]) self.setFile(input.files[0]); });
@@ -629,9 +626,16 @@
     var fallback = !res.ok;
     container.innerHTML = '<div class="done"><div class="done__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       (fallback
-        ? '<h2>Почти готово</h2><p class="modal__lead">Сервер заявок временно недоступен. Мы скопировали текст заявки — отправьте его нам в удобный мессенджер, ответим в рабочее время.</p><span class="done__num">№ ' + res.num + '</span><div class="msgr__go" style="margin-top:18px"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + CONFIG.telegram + '">Telegram</a><a class="btn btn--ghost" href="mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Заявка №' + res.num) + '&body=' + encodeURIComponent(res.text) + '">E-mail</a></div><a class="btn btn--ghost btn--block" style="margin-top:10px" href="tel:' + CONFIG.phone + '">Позвонить ' + CONFIG.phoneView + '</a>'
+        ? '<h2>Отправьте заявку удобным способом</h2><p class="modal__lead">Сервер заявок временно недоступен. Заявка не отправлена автоматически. Отправьте её по e-mail или скопируйте текст и передайте в Telegram. Если прикладывали файл, добавьте его к сообщению вручную.</p><span class="done__num">№ ' + res.num + '</span><div class="msgr__go" style="margin-top:18px"><a class="btn btn--primary" target="_blank" rel="noopener" href="' + CONFIG.telegram + '">Telegram</a><a class="btn btn--ghost" href="mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Заявка №' + res.num) + '&body=' + encodeURIComponent(res.text) + '">E-mail</a></div><a class="btn btn--ghost btn--block" style="margin-top:10px" href="tel:' + CONFIG.phone + '">Позвонить ' + CONFIG.phoneView + '</a>'
         : '<h2>Заявка получена</h2><span class="done__num">№ ' + res.num + '</span><p class="modal__lead" style="margin-top:14px">Специалист проверит макет и подтвердит:</p><ul><li>стоимость</li><li>срок изготовления</li><li>возможность печати</li></ul><p class="modal__lead" style="margin-top:14px">Ответим в выбранном канале связи в рабочее время: ежедневно 10:00–20:00.</p><button type="button" class="btn btn--dark btn--block" style="margin-top:20px" data-close>Хорошо</button>') + '</div>';
-    if (fallback) copy(res.text);
+    if (fallback) {
+      var controls = document.createElement('div'); controls.className = 'order-fallback';
+      var text = document.createElement('textarea'); text.value = res.text; text.readOnly = true;
+      text.setAttribute('aria-label', 'Текст заявки для отправки'); text.rows = 7;
+      var button = document.createElement('button'); button.type = 'button'; button.className = 'btn btn--ghost btn--block'; button.textContent = 'Скопировать заявку';
+      button.addEventListener('click', function () { copy(res.text).then(function () { toast('Текст заявки скопирован'); }); });
+      controls.appendChild(text); controls.appendChild(button); container.querySelector('.done').appendChild(controls);
+    }
   }
   $$('form[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -679,21 +683,18 @@
      ПОДБОР ПОДАРКА
      ========================================================= */
   var GIFTS = [
-    ['Кружка с фото', 600, 'love parents colleagues friend kid', 'mug'],
+    ['Кружка с фото', 700, 'love parents colleagues friend kid', 'mug'],
     ['Цветная кружка с фото', 850, 'love friend kid', 'mug'],
     ['Виниловый магнит с фото A4', 400, 'parents love friend', ''],
     ['Акриловый магнит', 200, 'colleagues friend kid', ''],
-    ['Пазл «Сердце» с фото', 550, 'love parents', ''],
-    ['Пазл картонный с фото', 600, 'kid parents friend', ''],
     ['Магнитный пазл A4', 700, 'kid love', ''],
-    ['Календарь-домик с фото', 600, 'colleagues parents', 'calendar'],
-    ['Перекидной календарь A4 с вашими фото', 1450, 'parents colleagues love', 'calendar'],
-    ['Подушка бархат с фото', 1400, 'love kid parents', ''],
-    ['Инстаподушка', 1490, 'love friend kid', ''],
-    ['Футболка с принтом', 1500, 'love friend kid colleagues', 'tshirt'],
-    ['Холст A3 с вашей фотографией', 2000, 'parents love', 'canvas'],
-    ['Холст A2 на подрамнике', 2800, 'parents love', 'canvas'],
-    ['Холст A1 — семейный портрет', 3600, 'parents love', 'canvas'],
+    ['Календарь-домик с фото', 1000, 'colleagues parents', 'calendar'],
+    ['Перекидной календарь A4 с вашими фото', 1600, 'parents colleagues love', 'calendar'],
+    ['Подушка белая 40×40 с фото', 1600, 'love kid parents', ''],
+    ['Футболка с принтом', 1600, 'love friend kid colleagues', 'tshirt'],
+    ['Холст A3 с вашей фотографией', 2200, 'parents love', 'canvas'],
+    ['Холст A2 на подрамнике', 3100, 'parents love', 'canvas'],
+    ['Холст A1 — семейный портрет', 4100, 'parents love', 'canvas'],
     ['Фотокнига', 400, 'love parents kid', ''],
     ['Бизнес-сувениры с логотипом', 150, 'colleagues', ''],
     ['Значки и брелоки с УФ-печатью', 500, 'colleagues kid friend', '']
@@ -744,7 +745,7 @@
       if (map._l) return; map._l = 1;
       var f = document.createElement('iframe');
       f.src = 'https://yandex.ru/map-widget/v1/?text=' + encodeURIComponent('Самара, улица Ново-Вокзальная, 146А') + '&z=17';
-      f.title = 'Fancy Look на карте: Самара, Ново-Вокзальная 146А'; f.loading = 'lazy'; f.allowFullscreen = true;
+      f.title = 'Центр полиграфии и дизайна на карте: Самара, Ново-Вокзальная 146А'; f.loading = 'lazy'; f.allowFullscreen = true;
       map.innerHTML = ''; map.appendChild(f);
     };
     map.addEventListener('click', load);

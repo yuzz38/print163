@@ -1,5 +1,5 @@
 /* =========================================================
-   Fancy Look · PRINT163 — типография в Самаре
+   Центр полиграфии и дизайна · PRINT163 — типография в Самаре
    © 2026 Полунин Лев. Все права защищены.
    ========================================================= */
 
@@ -628,3 +628,32 @@ input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border
 .hero h1,.lhero h1{margin-top:0}
 
 .svc-main-link{display:flex;align-items:center;gap:20px;padding-top:25px;padding-bottom:25px}.svc-main-link p{margin:0;color:var(--muted);font-size:14px}@media(max-width:600px){.svc-main-link{display:block}.svc-main-link p{margin-top:12px}}
+
+/* Промокод под прайсом */
+.promo-banner{margin-top:24px;padding:28px 32px;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--orange-soft);border:1px solid #ffd3b3;border-radius:var(--r-lg)}
+.promo-banner p{margin:0;color:var(--muted)}
+.promo-banner .promo-banner__title{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:8px;font-size:24px;font-weight:600;color:var(--ink)}
+.promo-banner strong{padding:6px 18px;border:2px dashed var(--orange);border-radius:12px;background:#fff;font-family:var(--font);font-size:36px;letter-spacing:.12em}
+.promo-banner__action{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.promo-banner__status{min-height:20px;max-width:290px;font-size:13px;text-align:center;color:var(--ink)}
+@media(max-width:640px){.promo-banner{padding:22px;flex-direction:column;align-items:stretch;gap:18px}.promo-banner__action{align-items:stretch}.promo-banner .promo-banner__title{font-size:21px}.promo-banner strong{font-size:30px}.promo-banner__status{max-width:none}}
+
+/* Название центра и дополнительные способы связи */
+.logo__txt{max-width:210px}
+.logo__name{font-size:15px;line-height:1.15;white-space:normal}
+.logo__desc{font-size:10px;line-height:1.3;margin-top:4px}
+.cinfo__socials{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.order-fallback{margin-top:16px}
+.order-fallback textarea{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:13px;margin-bottom:12px;resize:vertical;color:var(--ink);background:#fff}
+@media(max-width:767px){.logo__txt{max-width:165px}.logo__name{font-size:13px}.logo__desc{font-size:9px}}
+@media(max-width:379px){.logo__txt{max-width:145px}.logo__name{font-size:12px}.logo{gap:7px}}
+
+/* Промокод во всех формах заявки */
+.form-promo{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;box-sizing:border-box;padding:16px;margin:16px 0;border:1px dashed var(--orange);border-radius:var(--r);background:var(--orange-soft);color:var(--ink)}
+.form-promo__text{min-width:0;flex:1}
+.form-promo__text b{display:block;font-size:16px;line-height:1.4;margin-bottom:5px}
+.form-promo__text strong{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:#fff;color:var(--ink);letter-spacing:.1em}
+.form-promo__text>span{display:block;font-size:12px;line-height:1.5;color:var(--muted)}
+.form-promo__action{display:flex;flex-direction:column;align-items:stretch;gap:4px;max-width:100%}
+.form-promo .promo-banner__status{font-size:11px}
+@media(max-width:640px){.form-promo{flex-direction:column;align-items:stretch;gap:12px}.form-promo__action{width:100%}.form-promo .btn{width:100%;white-space:normal}}
