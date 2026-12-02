@@ -1,4 +1,4 @@
-# Fancy Look · PRINT163 — типография в Самаре
+# Центр полиграфии и дизайна · PRINT163 — типография в Самаре
 User-agent: *
 Allow: /
 Disallow: /send.php

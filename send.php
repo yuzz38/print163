@@ -1,6 +1,6 @@
 <?php
 /**
- * Fancy Look · PRINT163 — обработчик заявок с сайта
+ * Центр полиграфии и дизайна · PRINT163 — обработчик заявок с сайта
  * Отправляет заявку на e-mail (с файлами во вложении) и, при настройке, в Telegram-бот.
  * © 2026 Полунин Лев. Все права защищены.
  */
@@ -18,7 +18,15 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
 function out($ok, $extra = []) { echo json_encode(array_merge(['ok' => $ok], $extra), JSON_UNESCAPED_UNICODE); exit; }
-function clean($v, $max = 2000) { return mb_substr(trim(strip_tags((string)$v)), 0, $max); }
+function utf8_cut($v, $max) {
+  if (function_exists('mb_substr')) return mb_substr($v, 0, $max, 'UTF-8');
+  preg_match_all('/./us', $v, $chars);
+  return implode('', array_slice($chars[0], 0, $max));
+}
+function clean($v, $max = 2000) {
+  if (!is_scalar($v)) return '';
+  return utf8_cut(trim(strip_tags((string)$v)), $max);
+}
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); out(false, ['error' => 'method']); }
 if (!empty($_POST['website'])) out(true, ['num' => 'spam']);                       // honeypot
@@ -33,7 +41,7 @@ $product = clean($_POST['product'] ?? '', 200);
 $page    = clean($_POST['page'] ?? '', 500);
 $num     = preg_replace('/[^0-9\-]/', '', $_POST['order_no'] ?? '') ?: ('163-' . substr((string)time(), -5));
 
-if (mb_strlen($name) < 2 || strlen(preg_replace('/\D/', '', $phone)) < 10) { http_response_code(422); out(false, ['error' => 'validation']); }
+if (preg_match('/^.{2,}$/us', $name) !== 1 || strlen(preg_replace('/\D/', '', $phone)) < 10) { http_response_code(422); out(false, ['error' => 'validation']); }
 
 // простая защита от флуда: не чаще 1 заявки в 20 секунд с одного IP
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
@@ -73,16 +81,20 @@ foreach ($files as $f) {
   $body .= "--$boundary\r\nContent-Type: {$f['type']}; name=\"=?UTF-8?B?" . base64_encode($f['name']) . "?=\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"=?UTF-8?B?" . base64_encode($f['name']) . "?=\"\r\n\r\n" . chunk_split(base64_encode(file_get_contents($f['tmp']))) . "\r\n";
 }
 $body .= "--$boundary--";
-$mailOk = @mail(MAIL_TO, $subject, $body, $headers);
+$mailOk = function_exists('mail') && @mail(MAIL_TO, $subject, $body, $headers);
 
 // ---------- Telegram (необязательно) ----------
 $tgOk = false;
 if (TG_BOT_TOKEN && TG_CHAT_ID && function_exists('curl_init')) {
   $api = 'https://api.telegram.org/bot' . TG_BOT_TOKEN;
   $ch = curl_init("$api/sendMessage");
-  curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 10, CURLOPT_POSTFIELDS => ['chat_id' => TG_CHAT_ID, 'text' => mb_substr($text, 0, 4000)]]);
-  $tgOk = (bool)curl_exec($ch); curl_close($ch);
-  foreach ($files as $f) {
+  curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 10, CURLOPT_POSTFIELDS => ['chat_id' => TG_CHAT_ID, 'text' => utf8_cut($text, 4000)]]);
+  $tgResponse = curl_exec($ch);
+  $tgStatus = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+  $tgResult = is_string($tgResponse) ? json_decode($tgResponse, true) : null;
+  $tgOk = $tgStatus === 200 && is_array($tgResult) && !empty($tgResult['ok']);
+  curl_close($ch);
+  foreach ($tgOk ? $files : [] as $f) {
     $ch = curl_init("$api/sendDocument");
     curl_setopt_array($ch, [CURLOPT_POST => 1, CURLOPT_RETURNTRANSFER => 1, CURLOPT_TIMEOUT => 30, CURLOPT_POSTFIELDS => ['chat_id' => TG_CHAT_ID, 'caption' => "№$num", 'document' => new CURLFile($f['tmp'], 'application/octet-stream', $f['name'])]]);
     curl_exec($ch); curl_close($ch);
